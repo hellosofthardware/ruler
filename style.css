@@ -1,0 +1,24 @@
+@font-face { font-family: Duo; src: url(iAWriterDuoS-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Duo; src: url(iAWriterDuoS-Bold.ttf); font-weight: 700; font-display: swap; }
+:root { --paper: #ECECE8; --ink: #121212; --soft: #5C5C57; --line: #CFCFC9; --tape: #FF5A1F; --link: #B83A0B; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper: #0C0C0C; --ink: #EDEDE8; --soft: #A3A39C; --line: #30302E; --link: #FF7A48; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Duo, ui-monospace, Menlo, monospace; -webkit-text-size-adjust: 100%; }
+/* The ruler: a mark every 10px down the left edge, a longer one every 50. */
+body::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 22px; min-height: 100%; pointer-events: none;
+  background: repeating-linear-gradient(var(--ink) 0 1.5px, transparent 1.5px 50px) 0 0 / 22px 100% no-repeat,
+              repeating-linear-gradient(var(--ink) 0 1.5px, transparent 1.5px 10px) 0 0 / 11px 100% no-repeat; }
+body { position: relative; min-height: 100vh; }
+main { max-width: 660px; margin: 0 auto; padding: 56px 24px 72px 48px; }
+header { display: flex; align-items: center; gap: 18px; margin-bottom: 44px; }
+header img { width: 68px; height: 68px; border-radius: 16px; border: 1px solid var(--line); }
+header p { margin: 0; color: var(--soft); }
+h1 { font-size: 28px; line-height: 1.2; margin: 0; }
+h2 { font-size: 17px; margin: 34px 0 4px; }
+h2::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--tape); margin-right: 10px; vertical-align: 2px; }
+p, ul { margin: 0 0 12px; }
+ul { padding-left: 20px; } li { margin-bottom: 8px; } li::marker { color: var(--tape); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--tape); outline-offset: 3px; }
+footer { margin-top: 52px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+@media (max-width: 480px) { main { padding: 36px 20px 56px 40px; } h1 { font-size: 23px; } header img { width: 58px; height: 58px; border-radius: 13px; } }
